@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - Trucking Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-truck"></i>
+                    <span>TruckingPro</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="client-portal.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Client Portal</span>
+                </a>
+                <a href="workflows.html" class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Workflows</span>
+                </a>
+                <a href="documents.html" class="nav-item active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Documents</span>
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tasks</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Document Tracking</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="upload-doc-btn">
+                        <i class="fas fa-upload"></i> Upload Document
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="doc-search" placeholder="Search documents...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="doc-type-filter" class="filter-select">
+                            <option value="all">All Types</option>
+                            <option value="license">License</option>
+                            <option value="registration">Registration</option>
+                            <option value="insurance">Insurance</option>
+                            <option value="compliance">Compliance</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="doc-status-filter" class="filter-select">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="expired">Expired</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Documents Table -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Document Name</th>
+                                <th>Client</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Upload Date</th>
+                                <th>Expiry Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documents-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Document Modal -->
+    <div id="doc-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Document</h2>
+                <button class="modal-close" id="close-doc-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="doc-form">
+                    <div class="form-group">
+                        <label for="doc-name">Document Name *</label>
+                        <input type="text" id="doc-name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="doc-client">Client *</label>
+                            <select id="doc-client" required>
+                                <option value="">Select Client</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="doc-type">Document Type *</label>
+                            <select id="doc-type" required>
+                                <option value="">Select Type</option>
+                                <option value="license">License</option>
+                                <option value="registration">Registration</option>
+                                <option value="insurance">Insurance</option>
+                                <option value="compliance">Compliance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="doc-upload-date">Upload Date</label>
+                            <input type="date" id="doc-upload-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="doc-expiry-date">Expiry Date</label>
+                            <input type="date" id="doc-expiry-date">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="doc-file">File</label>
+                        <div class="file-upload">
+                            <input type="file" id="doc-file" accept=".pdf,.doc,.docx,.jpg,.png">
+                            <label for="doc-file" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Choose file or drag and drop</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="doc-status">Status</label>
+                        <select id="doc-status">
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="expired">Expired</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-doc-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Upload Document</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/documents.js"></script>
+</body>
+</html>
+
